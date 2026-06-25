@@ -1,0 +1,73 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hostel"
+version = "0.1.0"
+description = "Hostel management REST API"
+requires-python = ">=3.12"
+
+dependencies = [
+    # === Основные (ты выбирал сам) ===
+    "django>=6.0,<6.1",
+    "django-filter>=25.2",
+    "djangorestframework>=3.17",
+    "psycopg>=3.3",
+    "python-dotenv>=1.2",
+    "pyyaml>=6.0",
+]
+
+[dependency-groups]
+dev = [
+    # === Твои dev-инструменты ===
+    "django-debug-toolbar>=6.3",
+    "django-stubs[compatible-mypy]>=6.0",
+    "djlint>=1.36",
+    "ruff>=0.15",
+    "types-pyyaml>=6.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 88
+exclude = ["migrations", "venv", "__pycache__", ".git", "static", "media"]
+
+[tool.ruff.lint]
+select = [
+    "E",
+    "F",
+    "I",
+    "N",
+    "W",
+    "UP",
+    "B",
+    "C4",
+    "SIM",
+]
+ignore = ["E501", "PLC0414"]
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.ruff.lint.isort]
+known-first-party = ["apps"]
+force-single-line = false
+
+[tool.ruff.format]
+quote-style = "single"
+indent-style = "space"
+skip-magic-trailing-comma = false
+
+[tool.mypy]
+plugins = ["mypy_django_plugin.main"]
+
+[tool.django-stubs]
+django_settings_module = "Hostel.settings"
+
+[tool.pytest.ini_options]
+DJANGO_SETTINGS_MODULE = "Hostel.settings"
+python_files = "test_*.py"
