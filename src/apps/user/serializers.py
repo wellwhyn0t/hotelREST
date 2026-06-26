@@ -9,5 +9,6 @@ class UserSerializer(ModelSerializer):
         fields = (
             'pk',
             'email',
-            'user_type'
+            'user_type',
+            'updated_at',
         )
