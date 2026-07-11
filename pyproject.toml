@@ -9,16 +9,13 @@ description = "Hostel management REST API"
 requires-python = ">=3.12"
 
 dependencies = [
-    # === Основные (ты выбирал сам) ===
     "django>=6.0,<6.1",
     "django-filter>=25.2",
-    "django-stubs>=6.0.6",
     "djangorestframework>=3.17",
+    "djangorestframework-simplejwt>=5.5.1",
     "drf-nested-routers>=0.95.0",
-    "drf-spectacular>=0.29.0",
     "psycopg>=3.3",
     "python-dotenv>=1.2",
-    "pyyaml>=6.0",
 ]
 
 [dependency-groups]
@@ -26,7 +23,10 @@ dev = [
     # === Твои dev-инструменты ===
     "django-debug-toolbar>=6.3",
     "django-stubs[compatible-mypy]>=6.0",
+    "djangorestframework-stubs>=3.17.0",
     "djlint>=1.36",
+    "drf-spectacular>=0.29.0",
+    "pyyaml>=6.0.3",
     "ruff>=0.15",
     "types-pyyaml>=6.0",
 ]
@@ -40,18 +40,8 @@ line-length = 88
 exclude = ["migrations", "venv", "__pycache__", ".git", "static", "media"]
 
 [tool.ruff.lint]
-select = [
-    "E",
-    "F",
-    "I",
-    "N",
-    "W",
-    "UP",
-    "B",
-    "C4",
-    "SIM",
-]
-ignore = ["E501", "PLC0414"]
+select = ["E", "F", "I", "N", "W", "UP", "B", "C4", "SIM", "DJ", "PT", "S"]
+ignore = ["E501", "PLC0414", "S101", "S105", "S106"]
 
 [tool.ruff.lint.pydocstyle]
 convention = "google"

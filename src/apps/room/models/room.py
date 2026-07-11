@@ -1,87 +1,23 @@
-from decimal import Decimal
-
-from django.core.validators import MinValueValidator
 from django.db import models
 from django.utils import timezone
 from django.utils.timezone import timedelta
 from django.utils.translation import gettext_lazy as _
 
-
-class RoomQuerySet(models.QuerySet):
-    pass
-
-
-class RoomManager(models.Manager):
-    def get_queryset(self):
-        return RoomQuerySet(self.model, using=self._db)
-
-    def free_for_date(self, check_in, check_out):
-        """
-        Свободна ли комнта в даты
-        """
-
-        return self.exclude(
-            booking__check_in__lt=check_out,
-            booking__check_out__gt=check_in,
-        )
-
-    def free_for_type(self, room_type, check_in, check_out):
-        """
-        Свободна ли комната определенного типа в даты
-        """
-        rooms = self.free_for_date(check_in=check_in, check_out=check_out)
-        rooms = rooms.filter(room_type=room_type).order_by(
-            'floor',
-            'number',
-        )
-        return rooms
+from apps.core.models.abstract_model import TimeStampModel
+from apps.room.managers import RoomManager
 
 
-class RoomTypeQuerySet(models.QuerySet):
-    pass
-
-
-class RoomTypeManager(models.Manager):
-    def get_queryset(self):
-        return RoomTypeQuerySet(self.model, using=self._db)
-
-
-class RoomType(models.Model):
-    objects = RoomTypeManager()
-    name = models.CharField(_('Название типа комнаты'), max_length=50)
-    cost = models.DecimalField(
-        _('Цена для типа комнаты'),
-        max_digits=20,
-        decimal_places=2,
-        default=0,
-        validators=[MinValueValidator(Decimal('0.00'))],
-    )
-    capacity = models.PositiveIntegerField(_('Вместительность'), default=0)
-    description = models.TextField(_('Описание типа'), blank=True, max_length=200)
-
-    class Meta:
-        db_table = 'room_type'
-        verbose_name = _('Тип комнаты')
-        verbose_name_plural = _('Типы комнат')
-
-    def clean(self):
-        super().clean()
-
-    def __str__(self):
-        return f'{self.name} {self.cost}'
-
-
-class Room(models.Model):
-    objects: RoomManager = RoomManager()
+class Room(TimeStampModel):
     id = models.AutoField(primary_key=True)
     room_type = models.ForeignKey(
-        RoomType,
+        'room.RoomType',
         on_delete=models.CASCADE,
         verbose_name=_('Тип комнаты'),
         related_name='room',
     )
     number = models.PositiveIntegerField(_('Номер'), unique=True)
     floor = models.PositiveIntegerField(_('Этаж'))
+    objects: RoomManager = RoomManager()
 
     class Meta:
         db_table = 'room'
@@ -146,8 +82,3 @@ class Room(models.Model):
 
     def __str__(self):
         return f'э.{self.floor} к.{self.number} т.{self.room_type}'
-
-
-"""
-    Логично убрать room_ у проперти, доделать шаблоны(детеил в особенности)
-"""
