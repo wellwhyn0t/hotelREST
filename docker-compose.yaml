@@ -1,0 +1,30 @@
+networks:
+    hostel_net:
+volumes:
+    postgres_data:
+services:
+    postgres:
+        image: postgres:latest
+        volumes:
+            - postgres_data:/var/lib/postgresql
+        ports:
+            - "9999:5432"
+        env_file:
+            - .env
+        networks:
+            - hostel_net
+    server:
+        depends_on:
+            - postgres
+        build:
+            context: .
+            target: dev
+        image: server
+        restart: unless-stopped
+        container_name: hostel_api
+        ports:
+            - "8000:8000"
+        env_file:
+            - .env
+        networks:
+            - hostel_net
