@@ -2,7 +2,7 @@ from django.contrib.auth.models import AbstractBaseUser, PermissionsMixin
 from django.db import models
 from django.utils.translation import gettext_lazy as _
 
-from apps.core.models.abstract_model import TimeStampModel
+from apps.core.models.time_stamp import TimeStampModel
 from apps.user.managers import UserManager
 
 

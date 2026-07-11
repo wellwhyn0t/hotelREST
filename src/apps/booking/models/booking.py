@@ -2,7 +2,7 @@ from django.db import models
 from django.utils.translation import gettext_lazy as _
 
 from apps.booking.managers import BookingManager
-from apps.core.models.abstract_model import TimeStampModel
+from apps.core.models.time_stamp import TimeStampModel
 from apps.core.validators import (
     validate_bookings_dates as validate_bookings_dates,
 )

@@ -4,7 +4,7 @@ from django.core.validators import MinValueValidator
 from django.db import models
 from django.utils.translation import gettext_lazy as _
 
-from apps.core.models.abstract_model import TimeStampModel
+from apps.core.models.time_stamp import TimeStampModel
 from apps.maintenance.managers import MaintenanceManager
 
 

@@ -7,7 +7,7 @@ from django.utils.translation import gettext_lazy as _
 # from apps.core.validators.payment import (
 #     validate_payment_due_date,
 # )
-from apps.core.models.abstract_model import TimeStampModel
+from apps.core.models.time_stamp import TimeStampModel
 from apps.maintenance.models import SelectedMaintenance
 
 

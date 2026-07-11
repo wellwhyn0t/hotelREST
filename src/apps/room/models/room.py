@@ -3,7 +3,7 @@ from django.utils import timezone
 from django.utils.timezone import timedelta
 from django.utils.translation import gettext_lazy as _
 
-from apps.core.models.abstract_model import TimeStampModel
+from apps.core.models.time_stamp import TimeStampModel
 from apps.room.managers import RoomManager
 
 

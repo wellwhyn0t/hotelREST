@@ -1,5 +1,4 @@
 from django.db import models
-from django.utils.translation import gettext_lazy as _
 
 
 class MaintenanceCategoryQuerySet(models.QuerySet):
@@ -37,22 +36,3 @@ class SelectedMaintenanceQuerySet(models.QuerySet):
 class SelectedMaintenanceManager(models.Manager):
     def get_queryset(self):
         return SelectedMaintenanceQuerySet(self.model, using=self._db)
-
-
-class MaintenanceCategory(models.Model):
-    objects: MaintenanceCategoryManager = MaintenanceCategoryManager()
-    name = models.CharField(
-        _('Название категории услуги'),
-        max_length=100,
-        unique=True,
-    )
-    description = models.TextField(_('Описание категории услуги'), max_length=200)
-
-    class Meta:
-        db_table = 'maintenance_category'
-        verbose_name = _('Категория услуг')
-        verbose_name_plural = _('Категории услуг')
-        ordering = ['name']
-
-    def __str__(self):
-        return self.name
