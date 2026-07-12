@@ -11,7 +11,14 @@ class Guest(TimeStampModel):
     Модель гостя для бронирования
     """
 
-    objects: GuestManager = GuestManager()
+    user = models.OneToOneField(
+        'User',
+        on_delete=models.CASCADE,
+        related_name='guest',
+        null=True,
+        blank=True,
+    )
+
     first_name = models.CharField(
         _('Имя'),
         max_length=100,
@@ -46,6 +53,7 @@ class Guest(TimeStampModel):
         null=False,
         validators=[validate_phone_format],
     )
+    objects: GuestManager = GuestManager()
 
     class Meta:
         verbose_name = _('Клиент')

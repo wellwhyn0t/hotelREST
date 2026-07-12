@@ -73,7 +73,7 @@ WSGI_APPLICATION = 'Hostel.wsgi.application'
 DATABASES = {
     'default': {
         'ENGINE': osg('POSTGRES_ENGINE'),
-        'NAME': osg('POSTGRES_NAME'),
+        'NAME': osg('POSTGRES_DB'),
         'USER': osg('POSTGRES_USER'),
         'PASSWORD': osg('POSTGRES_PASSWORD'),
         'HOST': osg('POSTGRES_HOST'),
