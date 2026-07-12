@@ -16,4 +16,4 @@ RUN uv sync --frozen --no-cache --no-install-project
 FROM base AS dev 
 COPY . .
 EXPOSE 8000
-CMD ["uv", "run","python", "src/manage.py", "runserver", "0.0.0.0:8000"]
+CMD ["sh", "-c", "uv run python src/manage.py migrate && uv run python src/manage.py runserver 0.0.0.0:8000"]

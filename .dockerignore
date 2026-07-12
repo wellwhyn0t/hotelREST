@@ -51,6 +51,7 @@ credentials/
 # ============================================
 .vscode/
 .idea/
+.gigacode_vsc/
 *.swp
 *.swo
 *~
