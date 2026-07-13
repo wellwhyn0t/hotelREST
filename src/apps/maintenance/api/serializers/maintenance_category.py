@@ -1,24 +1,9 @@
-from django.db import models
-from django.utils.translation import gettext_lazy as _
+from rest_framework import serializers
 
-from apps.core.models.time_stamp import TimeStampModel
-from apps.maintenance.managers import MaintenanceCategoryManager
+from apps.maintenance.models.maintenance_category import MaintenanceCategory
 
 
-class MaintenanceCategory(TimeStampModel):
-    objects: MaintenanceCategoryManager = MaintenanceCategoryManager()
-    name = models.CharField(
-        _('Название категории услуги'),
-        max_length=100,
-        unique=True,
-    )
-    description = models.TextField(_('Описание категории услуги'), max_length=200)
-
+class MaintenanceCategorySerializer(serializers.ModelSerializer):
     class Meta:
-        db_table = 'maintenance_category'
-        verbose_name = _('Категория услуг')
-        verbose_name_plural = _('Категории услуг')
-        ordering = ['name']
-
-    def __str__(self):
-        return self.name
+        model = MaintenanceCategory
+        fields = '__all__'
