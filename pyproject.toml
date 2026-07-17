@@ -22,10 +22,12 @@ dependencies = [
 dev = [
     # === Твои dev-инструменты ===
     "django-debug-toolbar>=6.3",
+    "django-extensions>=4.1",
     "django-stubs[compatible-mypy]>=6.0",
     "djangorestframework-stubs>=3.17.0",
     "djlint>=1.36",
     "drf-spectacular>=0.29.0",
+    "python-dotenv>=1.2.2",
     "pyyaml>=6.0.3",
     "ruff>=0.15",
     "types-pyyaml>=6.0",

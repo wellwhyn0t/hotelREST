@@ -1,8 +1,7 @@
-from rest_framework import routers
-
+from apps.core.api.routers import AppsRouter
 from apps.user.api.views.guest import GuestViewSet
 from apps.user.api.views.user import UserViewSet
 
-router = routers.SimpleRouter()
-router.register(r'users', UserViewSet, basename='user')
-router.register(r'guests', GuestViewSet, basename='guests')
+router = AppsRouter()
+router.register(r'user', UserViewSet, basename='user')
+router.register(r'guest', GuestViewSet, basename='guest')

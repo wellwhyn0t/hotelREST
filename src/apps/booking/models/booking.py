@@ -51,3 +51,11 @@ class Booking(TimeStampModel):
     def clean(self):
         super().clean()
         validate_bookings_dates(self.check_in, self.check_out)
+
+    def cancel(self):
+        '''
+        Тупое закрытие бронирования
+            booking.status -> CANCELED
+        '''
+        self.status = self.StatusChoices.CANCELED
+        self.save()

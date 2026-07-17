@@ -1,10 +1,10 @@
-from rest_framework import routers
-
+from apps.core.api.routers import AppsRouter
 from apps.maintenance.api.views.maintenance import MaintenanceViewSet
 from apps.maintenance.api.views.maintenance_category import MaintenanceCategoryViewSet
 from apps.maintenance.api.views.selected_maintenance import SelectedMaintenanceViewSet
 
-router = routers.SimpleRouter()
+router = AppsRouter()
+
 router.register(
     r'maintenance_category',
     MaintenanceCategoryViewSet,

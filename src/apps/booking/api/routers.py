@@ -1,10 +1,10 @@
-from rest_framework import routers
-
 from apps.booking.api.views.booking import BookingViewSet
 from apps.booking.api.views.booking_guest import BookingGuestViewSet
 from apps.booking.api.views.booking_request import BookingRequestViewSet
+from apps.core.api.routers import AppsRouter
 
-router = routers.SimpleRouter()
+router = AppsRouter()
+
 router.register(
     r'booking_request',
     BookingRequestViewSet,

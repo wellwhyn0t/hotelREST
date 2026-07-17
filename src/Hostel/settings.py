@@ -26,9 +26,13 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     # допки
+    'drf_spectacular',
+    'django_filters',
     'rest_framework',
     'rest_framework.authtoken',
     'debug_toolbar',
+    'django_extensions',
+    'rest_framework_simplejwt',
     # ниже приложения
     'apps.booking',
     'apps.maintenance',
@@ -76,8 +80,10 @@ DATABASES = {
         'NAME': osg('POSTGRES_DB'),
         'USER': osg('POSTGRES_USER'),
         'PASSWORD': osg('POSTGRES_PASSWORD'),
-        'HOST': osg('POSTGRES_HOST'),
-        'PORT': osg('POSTGRES_PORT'),
+        # 'HOST': osg('POSTGRES_HOST'),
+        # 'PORT': osg('POSTGRES_PORT'),
+        'HOST': 'localhost',
+        'PORT': '9999',
     }
 }
 
@@ -99,17 +105,27 @@ AUTH_PASSWORD_VALIDATORS = [
 
 REST_FRAMEWORK = {
     'DEFAULT_PAGINATION_CLASS': 'rest_framework.pagination.LimitOffsetPagination',
+    'DEFAULT_FILTER_BACKENDS': [
+        'django_filters.rest_framework.DjangoFilterBackend',
+        'rest_framework.filters.OrderingFilter',
+        'rest_framework.filters.SearchFilter',
+    ],
     'PAGE_SIZE': 2,
-    'DEFAULT_AUTHENICATION_CLASSES': [
+    'DEFAULT_AUTHENTICATION_CLASSES': [
         'rest_framework_simplejwt.authentication.JWTAuthentication',
         'rest_framework.authentication.SessionAuthentication',
         'rest_framework.authentication.BasicAuthentication',
     ],
-    'DEFAULT_PERMISSION_CLASSES': [
-        'rest_framework.permissions.IsAuthenticated',
-    ],
+    'DEFAULT_SCHEMA_CLASS': 'drf_spectacular.openapi.AutoSchema',
+    'DEFAULT_PERMISSION_CLASSES': [],
 }
 
+SPECTACULAR_SETTINGS = {
+    'TITLE': 'Hostel API',
+    'DESCRIPTION': 'API системы бронирования хостела',
+    'VERSION': '1.0.0',
+    'SERVE_INCLUDE_SCHEMA': False,  # не включать сам /schema/ в документацию
+}
 
 SIMPLE_JWT = {
     'ACCESS_TOKEN_LIFETIME': timedelta(minutes=5),

@@ -46,7 +46,7 @@ class Payment(TimeStampModel):
         ONLINE = 'Online', _('Онлайн')
 
     class PaymentStatus(models.TextChoices):
-        CREATED = ('Создан',)
+        CREATED = 'Created', _('Создан')
         PAID = 'Paid', _('Оплачен')
         CANCELED = 'Canceled', _('Отменен')
 
