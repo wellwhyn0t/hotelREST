@@ -13,11 +13,10 @@ class RoomViewSet(viewsets.ModelViewSet):
     search_fields = []
 
     def get_queryset(self):
-        pass
+        queryset = Room.objects.all()
+        booking_pk = self.kwargs.get('booking')
+        if booking_pk is not None:
+            queryset = queryset.filter(booking=booking_pk)
+        return queryset
 
-    def get_serializer(self, *args, **kwargs):
-        pass
 
-    def get_serializer_class(self):
-        pass
-    

@@ -15,6 +15,7 @@ class BookingViewSet(viewsets.ModelViewSet):
 
     def list(self, request, *args, **kwargs):
         return super().list(request, *args, **kwargs)
+
     def get_queryset(self):
         return super().get_queryset()
 
@@ -27,6 +28,9 @@ class BookingViewSet(viewsets.ModelViewSet):
         if self.action == 'update':
             return CreateBookingSerializer
         return self.serializer_class
+
+    def get_serializer_context(self):
+        return super().get_serializer_context()
 
     @action(
         detail=True,
