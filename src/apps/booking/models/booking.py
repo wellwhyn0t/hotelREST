@@ -1,7 +1,7 @@
 from django.db import models
 from django.utils.translation import gettext_lazy as _
 
-from apps.booking.managers import BookingManager
+from apps.booking.managers import BookingQuerySet
 from apps.core.models.time_stamp import TimeStampModel
 from apps.core.validators import (
     validate_bookings_dates as validate_bookings_dates,
@@ -9,7 +9,7 @@ from apps.core.validators import (
 
 
 class Booking(TimeStampModel):
-    objects: BookingManager = BookingManager()
+    objects: BookingQuerySet = BookingQuerySet.as_manager
     room = models.ForeignKey(
         'room.Room',
         on_delete=models.PROTECT,
@@ -53,9 +53,9 @@ class Booking(TimeStampModel):
         validate_bookings_dates(self.check_in, self.check_out)
 
     def cancel(self):
-        '''
+        """
         Тупое закрытие бронирования
             booking.status -> CANCELED
-        '''
+        """
         self.status = self.StatusChoices.CANCELED
         self.save()

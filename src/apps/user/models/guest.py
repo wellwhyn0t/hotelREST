@@ -3,7 +3,7 @@ from django.utils.translation import gettext_lazy as _
 
 from apps.core.models.time_stamp import TimeStampModel
 from apps.core.validators import validate_phone_format
-from apps.user.managers import GuestManager
+from apps.user.querysets import GuestQuerySet
 
 
 class Guest(TimeStampModel):
@@ -26,7 +26,7 @@ class Guest(TimeStampModel):
         null=False,
         default='',
     )
-    midle_name = models.CharField(
+    middle_name = models.CharField(
         _('Отчество'),
         max_length=100,
         blank=True,
@@ -43,8 +43,8 @@ class Guest(TimeStampModel):
     passport_info = models.CharField(
         _('Серия и номер паспорта'),
         max_length=20,
-        null=False,
-        default='',
+        null=True,
+        blank=True,
         unique=True,
     )
     phone = models.CharField(
@@ -53,7 +53,7 @@ class Guest(TimeStampModel):
         null=False,
         validators=[validate_phone_format],
     )
-    objects: GuestManager = GuestManager()
+    objects: GuestQuerySet = GuestQuerySet.as_manager()
 
     class Meta:
         verbose_name = _('Клиент')

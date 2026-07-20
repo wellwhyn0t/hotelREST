@@ -11,9 +11,11 @@ requires-python = ">=3.12"
 dependencies = [
     "django>=6.0,<6.1",
     "django-filter>=25.2",
+    "django-phonenumber-field[phonenumbers]>=8.4.0",
     "djangorestframework>=3.17",
     "djangorestframework-simplejwt>=5.5.1",
     "drf-nested-routers>=0.95.0",
+    "email-validator>=2.3.0",
     "psycopg>=3.3",
     "python-dotenv>=1.2",
 ]
@@ -39,11 +41,11 @@ where = ["src"]
 [tool.ruff]
 target-version = "py312"
 line-length = 88
-exclude = ["migrations", "venv", "__pycache__", ".git", "static", "media"]
+exclude = ["migrations", ".venv", "__pycache__", ".git", "static", "media"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "N", "W", "UP", "B", "C4", "SIM", "DJ", "PT", "S"]
-ignore = ["E501", "PLC0414", "S101", "S105", "S106"]
+ignore = ["E501", "PLC0414", "S101", "S105", "S106", "N806"]
 
 [tool.ruff.lint.pydocstyle]
 convention = "google"
@@ -59,6 +61,10 @@ skip-magic-trailing-comma = false
 
 [tool.mypy]
 plugins = ["mypy_django_plugin.main"]
+
+[[tool.mypy.overrides]]
+module = ["phonenumber_field.*", "email_validator.*"]
+ignore_missing_imports = true
 
 [tool.django-stubs]
 django_settings_module = "Hostel.settings"

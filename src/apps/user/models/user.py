@@ -3,7 +3,7 @@ from django.db import models
 from django.utils.translation import gettext_lazy as _
 
 from apps.core.models.time_stamp import TimeStampModel
-from apps.user.managers import UserManager
+from apps.user.querysets import UserManager
 
 
 class User(AbstractBaseUser, PermissionsMixin, TimeStampModel):
